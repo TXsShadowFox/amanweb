@@ -1,10 +1,10 @@
 # Aman K Gupta — Portfolio
 
-Personal portfolio for **Aman K Gupta** (Software Engineer — Backend, ML & Generative AI): twenty projects with full case studies, experience, skills and credentials.
+Personal portfolio for **Aman K Gupta** (Software Engineer — Backend, ML & Generative AI): 21 projects and two research manuscripts with full case studies, experience, skills and credentials.
 
-Stack: **Next.js 14 (App Router) · React 18 · TypeScript · Tailwind CSS · Framer Motion · Lucide · next-themes**.
+Stack: **Three.js · Next.js 14 (App Router) · React 18 · TypeScript · Tailwind CSS · Framer Motion · Lucide · next-themes**.
 
-The visual direction follows a minimal, warm-dark editorial layout: a floating capsule nav, a typed multilingual greeting, hairline-separated sections, illustrated project covers and a mono/sans type pairing (Plus Jakarta Sans, JetBrains Mono, Instrument Serif for italic accents).
+The homepage pairs a large typographic introduction with three interactive WebGL sculptures. Drag or use arrow keys to rotate, press Home to reset, and use the previous and next buttons to switch forms. Static WebP renders in public/ cover loading and browsers without WebGL 2.
 
 ---
 
@@ -34,9 +34,10 @@ Open http://localhost:3000.
 
 | Route              | What it is                                                              |
 | ------------------ | ----------------------------------------------------------------------- |
-| `/`                | Hero, About, Work, More projects, Experience, Skills, Credentials, Contact |
+| `/`                | Hero, Work, Research, More projects, About, Experience, Skills, Credentials, Contact |
 | `/projects`        | Every project, with category filters and search                         |
 | `/projects/[slug]` | Case study per project (statically generated from `data/portfolio.ts`) |
+| `/research/[slug]` | Research manuscript, method, results and limitations |
 | `/opengraph-image.png` | 1200×630 social card (static file in `app/`, picked up by filename) |
 
 ---
@@ -49,16 +50,17 @@ app/
   page.tsx              # Home page composition
   projects/page.tsx     # All projects
   projects/[slug]/      # Case study pages
+  research/[slug]/     # Research detail pages
   opengraph-image.png   # Social card (+ .alt.txt)
   not-found.tsx · robots.ts · sitemap.ts · icon.svg
   globals.css           # Design tokens + component/utility layers
 
 components/
   layout/      # Navbar, MobileNav, Footer
-  sections/    # Hero, About, Work, MoreProjects, Experience, Skills, Credentials, Contact
+  sections/    # Hero, Work, Research, MoreProjects, About, Experience, Skills, Credentials, Contact
   projects/    # WorkCard, ProjectCard, ProjectCover (SVG scenes), ProjectExplorer, CategoryIcon
-  hero/        # Orbit (monogram + orbiting stack)
-  ui/          # Reveal, WordReveal, TypedGreeting, LocalTime, CopyButton, RichText, Tag, SectionHeading, ThemeToggle
+  hero/        # Sculpture, sculptureScene (lazy-loaded Three.js renderer)
+  ui/          # Reveal, WordReveal, LocalTime, CopyButton, RichText, Tag, SectionHeading, ThemeToggle
   providers/   # ThemeProvider (next-themes wrapper)
 
 hooks/
@@ -66,7 +68,7 @@ hooks/
   useFocusTrap.ts      # Mobile menu a11y (Escape, trap, restore, inert)
   useScrollLock.ts     # Reference-counted body scroll lock
 
-data/portfolio.ts      # Single source of truth for every piece of copy
+data/portfolio.ts      # Profile, projects, research and credentials
 public/resume.pdf      # Served by every "Résumé" link
 ```
 
@@ -74,13 +76,12 @@ public/resume.pdf      # Served by every "Résumé" link
 
 ## Editing content
 
-**All copy lives in [`data/portfolio.ts`](./data/portfolio.ts)** — you should never need to touch a component to change text.
+Most content lives in [data/portfolio.ts](./data/portfolio.ts). Section headings and introductions also appear in components/sections/.
 
 | Export                       | Drives                                                         |
 | ---------------------------- | -------------------------------------------------------------- |
 | `personal`                   | Name, role, contacts, availability, time zone, `siteUrl`       |
-| `greetings`, `heroStatement` | The typed greeting and the underlined hero statement           |
-| `workedWith`                 | The "Worked with" strip under the hero                         |
+| `research` | Research cards, manuscript pages and results tables |
 | `bio`, `stats`               | About paragraph (scroll-revealed) and the four stats           |
 | `experiences`                | Experience list; numbers in bullets are highlighted automatically |
 | `projects`                   | Work cards, project cards and every case study page            |
@@ -94,7 +95,7 @@ public/resume.pdf      # Served by every "Résumé" link
 
 Append to `projects`. Required fields: `id` (also the URL slug), `title`, `kicker`, `category` (one of `projectCategories`), `year`, `blurb`, `problem`, `approach[]`, `results[]`, `stack[]`, `metrics[]`. Optional: `repo`, `demo`, `links[]` (extra outbound links such as a demo video), and `featured` + `cover` to put it in the Work section with an illustrated cover. Wrap code in backticks in any text field and it renders as inline code on the case study page.
 
-Featured covers are SVG scenes in [`components/projects/ProjectCover.tsx`](./components/projects/ProjectCover.tsx) (`chat`, `dag`, `review`, `selfcheck`). Add a new scene there to feature another project.
+Featured covers are SVG scenes in [`components/projects/ProjectCover.tsx`](./components/projects/ProjectCover.tsx) (`chat`, `dag`, `review`, `selfcheck`, `budget`, `lowlight`). Add a new scene there to feature another project.
 
 ---
 
@@ -104,7 +105,7 @@ Every colour is a CSS variable in [`app/globals.css`](./app/globals.css) holding
 
 `canvas · surface · surface2 · line · line2 · fg · heading · body · muted · subtle · accent · positive · danger`
 
-Two themes: warm **ink** (dark, the default) and **paper** (light), toggled by the switch in the nav and persisted by `next-themes`. Text tokens are checked against the canvas for WCAG AA in both themes.
+Light is the default. The navigation switch saves the selected theme with next-themes.
 
 ---
 
@@ -145,7 +146,7 @@ Pinned to **Next 14.2.35**. `npm audit` reports advisories that require middlewa
 - Cards use a single stretched title link, so each card is one tab stop with a meaningful name.
 - The mobile menu traps focus, closes on Escape, returns focus to its trigger and marks the page behind it `inert`.
 - Project filter results are announced through an `aria-live` region; the copy-email button confirms through one too.
-- The typed greeting and orbit are decorative and hidden from assistive tech; the greeting exposes one stable word.
+- Keyboard controls are available for the sculpture and navigation.
 - Framer Motion animations are gated on `useReducedMotion`; CSS animations are gated by the media query.
 - Visible `:focus-visible` rings and a skip-to-content link.
 

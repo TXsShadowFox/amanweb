@@ -42,25 +42,16 @@ const config: Config = {
         serif: ["var(--font-serif)", "ui-serif", "Georgia", "serif"],
       },
       maxWidth: {
-        page: "64rem",
+        page: "77rem",
         prose: "68ch",
       },
       transitionTimingFunction: {
         out: "cubic-bezier(0.22, 1, 0.36, 1)",
       },
       animation: {
-        caret: "caret 1.05s steps(1, end) infinite",
-        orbit: "spin 70s linear infinite",
-        "orbit-reverse": "spin 70s linear infinite reverse",
-        "orbit-slow": "spin 110s linear infinite reverse",
-        "orbit-slow-reverse": "spin 110s linear infinite",
         "pulse-soft": "pulseSoft 2.4s ease-in-out infinite",
       },
       keyframes: {
-        caret: {
-          "0%, 55%": { opacity: "1" },
-          "56%, 100%": { opacity: "0" },
-        },
         pulseSoft: {
           "0%, 100%": { opacity: "0.35" },
           "50%": { opacity: "1" },

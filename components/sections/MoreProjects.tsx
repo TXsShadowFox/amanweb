@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
-import { ProjectCard } from "@/components/projects/ProjectCard";
 import { getProject, moreProjectIds, projects, type Project } from "@/data/portfolio";
 
 const MORE = moreProjectIds
@@ -16,7 +15,6 @@ export function MoreProjects() {
         <SectionHeading
           id="projects-heading"
           title="More projects"
-          description="Retrieval, computer vision, agents and the tools in between."
           action={
             <Link href="/projects" className="mono-link">
               All {projects.length} projects
@@ -25,10 +23,15 @@ export function MoreProjects() {
           }
         />
 
-        <ul className="grid list-none gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="divide-y divide-line border-y border-line">
           {MORE.map((project, i) => (
             <Reveal as="li" key={project.id} delay={Math.min(i * 0.05, 0.2)}>
-              <ProjectCard project={project} />
+              <Link href={`/projects/${project.id}`} className="group flex items-center gap-4 py-6 hover:text-accent">
+                <span className="hidden w-48 font-mono text-xs text-muted md:block">{project.category}</span>
+                <span className="flex-1 text-lg font-medium tracking-tight sm:text-2xl">{project.title}</span>
+                <span className="font-mono text-xs text-muted">{project.year}</span>
+                <ArrowUpRight size={19} className="transition-transform group-hover:translate-x-1" />
+              </Link>
             </Reveal>
           ))}
         </ul>

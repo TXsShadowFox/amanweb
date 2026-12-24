@@ -12,10 +12,10 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <About />
       <Work />
       <Research />
       <MoreProjects />
+      <About />
       <Experience />
       <Skills />
       <Credentials />

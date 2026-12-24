@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import type { CoverScene } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 
@@ -11,16 +11,6 @@ import { cn } from "@/lib/utils";
 
 const W = 480;
 const H = 300;
-
-/** `R G B` triplets feeding the `.cover-wash` gradient. */
-const TINTS: Record<CoverScene, string> = {
-  chat: "229 152 58",
-  dag: "45 180 160",
-  review: "150 120 230",
-  selfcheck: "230 100 110",
-  budget: "70 160 220",
-  lowlight: "240 190 80",
-};
 
 const SCENES: Record<CoverScene, () => ReactNode> = {
   chat: ChatScene,
@@ -46,17 +36,15 @@ export function ProjectCover({
     <div
       aria-hidden
       className={cn(
-        "relative aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-surface2",
+        "relative aspect-[16/10] overflow-hidden rounded-lg bg-surface2",
         variant === "banner" && "sm:aspect-[2/1] lg:aspect-[5/2]",
         className
       )}
-      style={{ "--tint": TINTS[scene] } as CSSProperties}
     >
       <div className="cover-wash absolute inset-0" />
-      <div className="cover-dots absolute inset-0" />
       <svg
         viewBox={`0 0 ${W} ${H}`}
-        className="absolute inset-0 h-full w-full drop-shadow-2xl transition-transform duration-500 ease-out group-hover:scale-[1.025]"
+        className="absolute inset-0 h-full w-full drop-shadow-lg transition-transform duration-500 ease-out group-hover:scale-[1.025]"
       >
         <Scene />
       </svg>

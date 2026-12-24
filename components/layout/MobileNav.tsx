@@ -35,7 +35,7 @@ export function MobileNav({ open, active, onClose }: Props) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[110] md:hidden"
+            className="fixed inset-0 z-[110] lg:hidden"
           >
             <div
               aria-hidden
@@ -54,7 +54,7 @@ export function MobileNav({ open, active, onClose }: Props) {
               animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, y: -12, scale: 0.98 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-x-3 top-3 overflow-hidden rounded-3xl border border-line bg-surface shadow-2xl shadow-black/40 outline-none"
+              className="absolute inset-x-3 top-3 max-h-[95dvh] overflow-y-auto rounded-xl border border-line bg-surface shadow-2xl shadow-black/40 outline-none"
             >
               <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
                 <span className="text-sm font-semibold tracking-tight">{personal.name}</span>

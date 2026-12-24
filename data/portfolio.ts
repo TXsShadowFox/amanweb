@@ -69,6 +69,7 @@ export const personal = {
   lastName: "K Gupta",
   initials: "AG",
   role: "Software Engineer — Backend, ML & Generative AI",
+  introduction: "Software engineer building AI systems and the distributed backends that power them.",
   tagline:
     "I build production AI systems — RAG platforms, agents and models — and the distributed backends that keep them fast, observable and reliable.",
   email: "work.amanguptaio@gmail.com",
@@ -87,39 +88,6 @@ export const personal = {
   /** Feeds metadataBase, canonical URLs, robots.txt, the sitemap and JSON-LD. */
   siteUrl: "https://amangptxs.vercel.app",
 };
-
-/** Cycled by the typing greeting at the top of the hero. */
-export const greetings = [
-  "Hello",
-  "Namaste",
-  "Bonjour",
-  "Hola",
-  "Ciao",
-  "Konnichiwa",
-  "Hallo",
-  "Olá",
-] as const;
-
-/** The hero statement; `emphasis` parts are underlined. */
-export const heroStatement: { text: string; emphasis?: boolean }[] = [
-  { text: "I'm Aman, a software engineer building " },
-  { text: "production AI systems", emphasis: true },
-  { text: " and the " },
-  { text: "distributed backends", emphasis: true },
-  { text: " that keep them fast and reliable." },
-];
-
-/** "Worked with" strip under the hero. `mark` picks the wordmark's typography. */
-export const workedWith: {
-  name: string;
-  detail: string;
-  mark: "sans" | "mono" | "serif";
-}[] = [
-  { name: "Introspect Labs", detail: "Generative AI Engineer Intern · 2026", mark: "sans" },
-  { name: "IBM", detail: "Machine Learning Engineer · 2026", mark: "mono" },
-  { name: "DOI Soft Tech", detail: "AI Engineer Intern · 2025", mark: "mono" },
-  { name: "Freelance", detail: "Backend Developer, US client · 2025", mark: "serif" },
-];
 
 export const bio =
   "I'm a final-year Computer Science student at UPES specialising in AI & ML, and I build software end to end — from training models to shipping them behind fast, observable backends. Recently that has meant a real-time talking-avatar system at Introspect Labs, a multi-tenant RAG platform running on AWS, and a distributed task queue that survives killed workers — plus two research papers that extend published work in retrieval-augmented generation and low-light vision. I trust numbers over vibes: evaluations, load tests, and the tests that keep them true.";
@@ -1408,9 +1376,9 @@ export const achievements: { value: string; label: string; href?: string }[] = [
 
 /** `id` is the section the link targets on the home page. */
 export const navLinks = [
-  { href: "/#about", id: "about", label: "About" },
   { href: "/#work", id: "work", label: "Work" },
   { href: "/#research", id: "research", label: "Research" },
+  { href: "/#about", id: "about", label: "About" },
   { href: "/#experience", id: "experience", label: "Experience" },
   { href: "/#skills", id: "skills", label: "Skills" },
   { href: "/#credentials", id: "credentials", label: "Credentials" },

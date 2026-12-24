@@ -10,7 +10,7 @@ export function Research() {
         <SectionHeading
           id="research-heading"
           title="Research"
-          description="Independent follow-up studies on recent papers: reproduce the published results first, then test what really drives them and add something new. Both manuscripts are being prepared for submission."
+          description="Two independent studies in retrieval and low-light vision, both in preparation for submission."
         />
 
         <ul className="grid list-none gap-x-6 gap-y-14 sm:grid-cols-2">

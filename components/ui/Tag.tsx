@@ -8,7 +8,7 @@ export function Tag({ children, className }: { children: ReactNode; className?: 
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-md border border-line bg-surface2/70 px-2 py-1 font-mono text-[11px] leading-none text-muted",
+        "inline-flex items-center rounded bg-surface2 px-2 py-1.5 font-mono text-xs leading-none text-muted",
         className
       )}
     >

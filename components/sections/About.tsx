@@ -22,12 +22,10 @@ export function About() {
           }
         />
 
-        <div className="max-w-3xl">
-          <WordReveal text={bio} className="text-base leading-relaxed text-body sm:text-lg" />
+        <div className="max-w-4xl">
+          <WordReveal text={bio} className="text-xl leading-relaxed tracking-tight text-body sm:text-2xl sm:leading-relaxed" />
 
-          <p className="mt-8 font-serif text-xl italic text-heading sm:text-2xl">
-            “I train the model, then I ship it.”
-          </p>
+
         </div>
 
         <Reveal>
@@ -35,7 +33,7 @@ export function About() {
             {stats.map((stat) => (
               <div key={stat.label} className="flex flex-col-reverse gap-1">
                 <dt className="text-[11px] leading-snug text-muted">{stat.label}</dt>
-                <dd className="tnum text-2xl font-bold tracking-tight text-heading">
+                <dd className="tnum text-4xl font-medium tracking-tight text-heading">
                   {stat.value}
                 </dd>
               </div>
