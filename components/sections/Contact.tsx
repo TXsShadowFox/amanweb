@@ -2,11 +2,10 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { Reveal } from "@/components/ui/Reveal";
-import { personal, projects } from "@/data/portfolio";
+import { personal, profileLinks, projects } from "@/data/portfolio";
 
 const EXPLORE = [
-  { href: personal.linkedin, label: "LinkedIn", external: true },
-  { href: personal.github, label: "GitHub", external: true },
+  ...profileLinks.map((profile) => ({ ...profile, external: true })),
   { href: personal.resumePath, label: "Résumé", external: false },
   { href: "/projects", label: `All ${projects.length} projects`, external: false },
 ];

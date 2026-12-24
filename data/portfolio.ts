@@ -77,6 +77,7 @@ export const personal = {
   phoneIntl: "+919335989837",
   linkedin: "https://www.linkedin.com/in/aman-k-gupta-23298a299/",
   github: "https://github.com/TXsShadowFox",
+  leetcode: "https://leetcode.com/u/GRt3BhwH4G/",
   githubHandle: "TXsShadowFox",
   location: "Dehradun, India",
   /** Shown beside the live clock in the hero, like a dateline. */
@@ -88,6 +89,13 @@ export const personal = {
   /** Feeds metadataBase, canonical URLs, robots.txt, the sitemap and JSON-LD. */
   siteUrl: "https://amangptxs.vercel.app",
 };
+
+export const profileLinks = [
+  { label: "LinkedIn", href: personal.linkedin },
+  { label: "GitHub", href: personal.github },
+  { label: "Website", href: `${personal.siteUrl}/` },
+  { label: "LeetCode", href: personal.leetcode },
+];
 
 export const bio =
   "I'm a final-year Computer Science student at UPES specialising in AI & ML, and I build software end to end — from training models to shipping them behind fast, observable backends. Recently that has meant a real-time talking-avatar system at Introspect Labs, a multi-tenant RAG platform running on AWS, and a distributed task queue that survives killed workers — plus two research papers that extend published work in retrieval-augmented generation and low-light vision. I trust numbers over vibes: evaluations, load tests, and the tests that keep them true.";
@@ -1366,7 +1374,7 @@ export const certifications: Credential[] = [
 ];
 
 export const achievements: { value: string; label: string; href?: string }[] = [
-  { value: "150+", label: "DSA problems solved on LeetCode" },
+  { value: "150+", label: "DSA problems solved on LeetCode", href: personal.leetcode },
   {
     value: "C++",
     label: "Codeforces solutions, published on GitHub",

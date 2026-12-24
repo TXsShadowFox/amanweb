@@ -95,7 +95,7 @@ const personSchema = {
   jobTitle: personal.role,
   email: `mailto:${personal.email}`,
   url: personal.siteUrl,
-  sameAs: [personal.github, personal.linkedin],
+  sameAs: [personal.github, personal.linkedin, personal.leetcode],
   address: {
     "@type": "PostalAddress",
     addressLocality: "Dehradun",
